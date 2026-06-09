@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamLingo - Learn Languages While You Sleep</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="stars-canvas"></canvas>
+
+    <div id="app">
+        <!-- Screen: Welcome -->
+        <div id="screen-welcome" class="screen active">
+            <div class="welcome-content">
+                <div class="moon">🌙</div>
+                <h1 class="app-title">DreamLingo</h1>
+                <p class="app-tagline">Learn languages while you drift to sleep</p>
+                <button class="primary-btn glow" onclick="showScreen('setup')">
+                    <span>Start Dreaming</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+                <button class="text-btn" onclick="showScreen('research')">Why does this work? 🔬</button>
+            </div>
+        </div>
+
+        <!-- Screen: Setup -->
+        <div id="screen-setup" class="screen">
+            <button class="back-btn" onclick="showScreen('welcome')">← Back</button>
+            <h2 class="screen-title">Set Up Your Dream Session</h2>
+
+            <div class="setup-section">
+                <h3>🌍 Choose a Language</h3>
+                <div id="language-grid" class="pill-grid"></div>
+            </div>
+
+            <div class="setup-section">
+                <h3>📚 Choose a Topic</h3>
+                <div id="category-grid" class="pill-grid"></div>
+            </div>
+
+            <div class="setup-section">
+                <h3>🎵 Ambient Sound</h3>
+                <div id="sound-grid" class="pill-grid"></div>
+            </div>
+
+            <div class="setup-section">
+                <h3>⏰ Sleep Timer</h3>
+                <div id="timer-grid" class="pill-grid"></div>
+            </div>
+
+            <button class="primary-btn glow" id="start-session-btn" onclick="startSession()">
+                <span>Begin Session</span>
+                <span class="btn-icon">🌙</span>
+            </button>
+        </div>
+
+        <!-- Screen: Player -->
+        <div id="screen-player" class="screen">
+            <div class="player-container">
+                <div class="player-top">
+                    <button class="back-btn" onclick="stopSession(); showScreen('setup')">← End</button>
+                    <div id="timer-display" class="timer-display">30:00</div>
+                </div>
+
+                <div class="word-display">
+                    <div id="word-emoji" class="word-emoji">🌙</div>
+                    <div id="word-foreign" class="word-foreign"></div>
+                    <div id="word-english" class="word-english"></div>
+                    <div id="word-pronunciation" class="word-pronunciation"></div>
+                </div>
+
+                <div class="player-controls">
+                    <button class="control-btn" onclick="prevWord()">⏮</button>
+                    <button class="control-btn play-btn" id="play-pause-btn" onclick="togglePlayPause()">
+                        <span id="play-icon">⏸</span>
+                    </button>
+                    <button class="control-btn" onclick="nextWord()">⏭</button>
+                </div>
+
+                <div class="volume-section">
+                    <div class="volume-row">
+                        <span class="volume-label">🗣 Voice</span>
+                        <input type="range" id="voice-volume" min="0" max="100" value="80" class="slider" oninput="updateVoiceVolume(this.value)">
+                    </div>
+                    <div class="volume-row">
+                        <span class="volume-label">🎵 Ambient</span>
+                        <input type="range" id="ambient-volume" min="0" max="100" value="40" class="slider" oninput="updateAmbientVolume(this.value)">
+                    </div>
+                </div>
+
+                <div class="session-info">
+                    <span id="lang-badge" class="info-badge"></span>
+                    <span id="cat-badge" class="info-badge"></span>
+                    <span id="progress-badge" class="info-badge"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen: Research -->
+        <div id="screen-research" class="screen">
+            <button class="back-btn" onclick="showScreen('welcome')">← Back</button>
+            <h2 class="screen-title">The Science Behind DreamLingo 🔬</h2>
+            <div id="research-content" class="research-content"></div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="ambient.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
