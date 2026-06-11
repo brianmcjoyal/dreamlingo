@@ -1,4 +1,5 @@
 // --- State ---
+let selectedMode = 'words'; // 'words' or 'phrases'
 let selectedLang = null;
 let selectedCategory = null;
 let selectedSound = 'rain';
@@ -54,6 +55,14 @@ function showScreen(name) {
 }
 
 // --- Setup Screen ---
+function selectMode(mode) {
+    selectedMode = mode;
+    selectedCategory = null; // reset category when mode changes
+    document.getElementById('mode-words').classList.toggle('selected', mode === 'words');
+    document.getElementById('mode-phrases').classList.toggle('selected', mode === 'phrases');
+    renderSetup();
+}
+
 function renderSetup() {
     // Languages
     const langGrid = document.getElementById('language-grid');
@@ -61,9 +70,10 @@ function renderSetup() {
         `<button class="pill ${selectedLang === l.id ? 'selected' : ''}" onclick="selectLang('${l.id}')">${l.emoji} ${l.name}</button>`
     ).join('');
 
-    // Categories
+    // Categories — switch based on mode
+    const categories = selectedMode === 'phrases' ? PHRASE_CATEGORIES : WORD_CATEGORIES;
     const catGrid = document.getElementById('category-grid');
-    catGrid.innerHTML = CATEGORIES.map(c =>
+    catGrid.innerHTML = categories.map(c =>
         `<button class="pill ${selectedCategory === c.id ? 'selected' : ''}" onclick="selectCat('${c.id}')">${c.emoji} ${c.name}</button>`
     ).join('');
 
@@ -120,36 +130,35 @@ function renderResearch() {
 }
 
 // --- Speech ---
-// English: soft, gentle — it's just context
+// English: soft, gentle whisper — like a parent at bedside
 function speakEnglish(text) {
     return new Promise(resolve => {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = 'en-US';
-        utterance.rate = 0.75;
-        utterance.pitch = 0.9;
-        utterance.volume = voiceVolume * 0.7; // Softer than foreign word, but clearly audible
+        utterance.rate = 0.55;   // Very slow, sleepy pace
+        utterance.pitch = 0.75;  // Lower pitch = warmer, sleepier
+        utterance.volume = voiceVolume * 0.65;
         utterance.onend = resolve;
         utterance.onerror = resolve;
         window.speechSynthesis.speak(utterance);
     });
 }
 
-// Foreign language: clear, louder, slower — this is the star
+// Foreign language: still clear but gentle — sleepy teacher voice
 function speakForeign(text, langCode) {
     return new Promise(resolve => {
         window.speechSynthesis.cancel();
 
-        // Dip ambient volume so the word cuts through clearly
-        ambientEngine.duckVolume(0.15);
+        // Dip ambient volume so the word cuts through
+        ambientEngine.duckVolume(0.2);
 
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = langCode;
-        utterance.rate = 0.6;   // Extra slow for clarity
-        utterance.pitch = 1.0;  // Natural pitch
-        utterance.volume = Math.min(voiceVolume * 1.3, 1.0); // Louder, capped at 1.0
+        utterance.rate = 0.5;    // Very slow and deliberate
+        utterance.pitch = 0.8;   // Lower, warmer tone
+        utterance.volume = Math.min(voiceVolume * 1.1, 1.0); // Clear but not jarring
         utterance.onend = () => {
-            // Restore ambient volume after speaking
             ambientEngine.restoreVolume();
             resolve();
         };
@@ -172,22 +181,28 @@ function updateAmbientVolume(val) {
 // --- Session / Player ---
 function startSession() {
     if (!selectedLang || !selectedCategory) {
-        // Gently flash the missing sections
         return;
     }
 
-    words = [...WORDS[selectedCategory]];
+    // Pull from the right data source based on mode
+    const dataSource = selectedMode === 'phrases' ? PHRASES : WORDS;
+    words = [...dataSource[selectedCategory]];
     currentWordIndex = 0;
     isPlaying = true;
     isPaused = false;
     timerRemaining = selectedTimer * 60;
 
     const lang = LANGUAGES.find(l => l.id === selectedLang);
-    const cat = CATEGORIES.find(c => c.id === selectedCategory);
+    const categories = selectedMode === 'phrases' ? PHRASE_CATEGORIES : WORD_CATEGORIES;
+    const cat = categories.find(c => c.id === selectedCategory);
 
     document.getElementById('lang-badge').textContent = `${lang.emoji} ${lang.name}`;
     document.getElementById('cat-badge').textContent = `${cat.emoji} ${cat.name}`;
     document.getElementById('play-icon').textContent = '⏸';
+
+    // Toggle phrase mode class on word display
+    const display = document.querySelector('.word-display');
+    display.classList.toggle('phrase-mode', selectedMode === 'phrases');
 
     // Start ambient sound
     ambientEngine.play(selectedSound);
@@ -201,7 +216,6 @@ function startSession() {
             if (timerRemaining <= 0) {
                 endSession();
             }
-            // Start fading ambient sound in the last 2 minutes
             if (timerRemaining === 120) {
                 ambientEngine.fadeOut(120);
             }
@@ -262,7 +276,7 @@ async function showWord() {
     const display = document.querySelector('.word-display');
     display.classList.add('transitioning');
 
-    await sleep(400);
+    await sleep(500);
 
     // Update word display
     document.getElementById('word-emoji').textContent = word.emoji;
@@ -272,30 +286,35 @@ async function showWord() {
 
     display.classList.remove('transitioning');
 
-    await sleep(800);
+    await sleep(1000);
 
     if (!isPlaying || isPaused) return;
 
     // Repeat the pair 3 times for reinforcement
+    // For phrases, use slightly longer pauses to let them sink in
+    const isPhraseMode = selectedMode === 'phrases';
+    const midPause = isPhraseMode ? 2200 : 1800;
+    const endPause = isPhraseMode ? 3500 : 2500;
+
     for (let rep = 0; rep < 3; rep++) {
         if (!isPlaying || isPaused) return;
 
-        // English word — soft and gentle
+        // English — soft and sleepy
         await speakEnglish(word.en);
-        await sleep(1000);
+        await sleep(isPhraseMode ? 1500 : 1000);
 
         if (!isPlaying || isPaused) return;
 
-        // Foreign word — clear and loud
+        // Foreign — clear but gentle
         await speakForeign(word[selectedLang], lang.voice);
-        await sleep(rep < 2 ? 1800 : 2500); // longer pause after final rep
+        await sleep(rep < 2 ? midPause : endPause);
     }
 
     if (!isPlaying || isPaused) return;
 
     // Move to next word
     currentWordIndex = (currentWordIndex + 1) % words.length;
-    wordCycleTimeout = setTimeout(() => showWord(), 500);
+    wordCycleTimeout = setTimeout(() => showWord(), 800);
 }
 
 function nextWord() {

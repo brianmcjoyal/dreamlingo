@@ -30,6 +30,22 @@
             <h2 class="screen-title">Set Up Your Dream Session</h2>
 
             <div class="setup-section">
+                <h3>💬 Learning Mode</h3>
+                <div class="mode-toggle">
+                    <button class="mode-btn selected" id="mode-words" onclick="selectMode('words')">
+                        <span class="mode-icon">🔤</span>
+                        <span class="mode-name">Words</span>
+                        <span class="mode-desc">Single words, one at a time</span>
+                    </button>
+                    <button class="mode-btn" id="mode-phrases" onclick="selectMode('phrases')">
+                        <span class="mode-icon">💬</span>
+                        <span class="mode-name">Phrases</span>
+                        <span class="mode-desc">Conversational sentences</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="setup-section">
                 <h3>🌍 Choose a Language</h3>
                 <div id="language-grid" class="pill-grid"></div>
             </div>

@@ -222,9 +222,78 @@ body {
     box-shadow: 0 0 15px rgba(167, 139, 250, 0.15);
 }
 
+/* Mode Toggle */
+.mode-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mode-btn {
+    background: var(--bg-card);
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-dim);
+}
+
+.mode-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(167, 139, 250, 0.3);
+}
+
+.mode-btn.selected {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(129, 140, 248, 0.2));
+    border-color: var(--purple);
+    color: var(--purple-soft);
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.15);
+}
+
+.mode-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.mode-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.mode-desc {
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: block;
+    opacity: 0.7;
+}
+
 #start-session-btn {
     display: block;
     margin: 30px auto 40px;
+}
+
+/* Phrase mode — smaller text for longer sentences */
+.word-display.phrase-mode .word-foreign {
+    font-size: 1.6rem;
+    line-height: 1.4;
+}
+
+.word-display.phrase-mode .word-english {
+    font-size: 1.1rem;
+}
+
+.word-display.phrase-mode .word-pronunciation {
+    font-size: 0.82rem;
+}
+
+.word-display.phrase-mode .word-emoji {
+    font-size: 3.5rem;
 }
 
 /* Player Screen */
