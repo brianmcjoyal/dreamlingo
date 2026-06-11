@@ -4,6 +4,12 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
 }
 
 :root {
@@ -29,8 +35,11 @@ body {
     background: var(--bg-deep);
     color: var(--text);
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     position: relative;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 /* Stars Canvas */
@@ -50,7 +59,10 @@ body {
     max-width: 700px;
     margin: 0 auto;
     padding: 20px;
+    padding-top: env(safe-area-inset-top, 20px);
+    padding-bottom: env(safe-area-inset-bottom, 20px);
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 /* Screens */
@@ -122,6 +134,11 @@ body {
 .primary-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 30px var(--glow-purple);
+}
+
+.primary-btn:active {
+    transform: scale(0.97);
+    transition: transform 0.1s;
 }
 
 .primary-btn.glow {
@@ -198,7 +215,7 @@ body {
     background: var(--bg-card);
     border: 1.5px solid rgba(255, 255, 255, 0.08);
     border-radius: 50px;
-    padding: 10px 20px;
+    padding: 12px 22px;
     font-family: 'Nunito', sans-serif;
     font-size: 0.9rem;
     font-weight: 700;
@@ -207,12 +224,21 @@ body {
     transition: all 0.2s ease;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .pill:hover {
     background: var(--bg-card-hover);
     border-color: rgba(167, 139, 250, 0.3);
     color: var(--text);
+}
+
+.pill:active {
+    transform: scale(0.95);
+    transition: transform 0.1s;
 }
 
 .pill.selected {
@@ -244,6 +270,11 @@ body {
 .mode-btn:hover {
     background: var(--bg-card-hover);
     border-color: rgba(167, 139, 250, 0.3);
+}
+
+.mode-btn:active {
+    transform: scale(0.96);
+    transition: transform 0.1s;
 }
 
 .mode-btn.selected {
@@ -400,6 +431,11 @@ body {
     transform: scale(1.05);
 }
 
+.control-btn:active {
+    transform: scale(0.92);
+    transition: transform 0.1s;
+}
+
 .play-btn {
     width: 72px;
     height: 72px;
@@ -437,17 +473,18 @@ body {
     -webkit-appearance: none;
     appearance: none;
     flex: 1;
-    height: 6px;
-    border-radius: 3px;
+    height: 8px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.1);
     outline: none;
+    touch-action: manipulation;
 }
 
 .slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: var(--purple);
     cursor: pointer;
@@ -455,8 +492,8 @@ body {
 }
 
 .slider::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     background: var(--purple);
     cursor: pointer;
@@ -542,14 +579,303 @@ body {
     font-weight: 600;
 }
 
-/* Responsive */
+/* ========= MOBILE RESPONSIVE ========= */
+
+/* Tablets & small laptops */
+@media (max-width: 768px) {
+    #app {
+        padding: 18px;
+    }
+    .app-title {
+        font-size: 3rem;
+    }
+}
+
+/* Phones */
 @media (max-width: 600px) {
-    #app { padding: 14px; }
-    .app-title { font-size: 2.5rem; }
-    .word-foreign { font-size: 2.2rem; }
-    .word-emoji { font-size: 4rem; }
-    .pill { padding: 8px 16px; font-size: 0.82rem; }
-    .primary-btn { padding: 14px 30px; font-size: 1rem; }
+    #app {
+        padding: 16px;
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+
+    /* Welcome Screen */
+    .welcome-content {
+        padding-top: 8vh;
+    }
+    .moon {
+        font-size: 4rem;
+        margin-bottom: 8px;
+    }
+    .app-title {
+        font-size: 2.4rem;
+        margin-bottom: 6px;
+    }
+    .app-tagline {
+        font-size: 1rem;
+        margin-bottom: 36px;
+    }
+    .primary-btn {
+        padding: 14px 32px;
+        font-size: 1.05rem;
+        width: 100%;
+        justify-content: center;
+    }
+    .text-btn {
+        margin-top: 18px;
+        font-size: 0.9rem;
+        padding: 12px 20px;
+    }
+
+    /* Setup Screen */
+    .screen-title {
+        font-size: 1.3rem;
+        margin: 16px 0 22px;
+    }
+    .setup-section {
+        margin-bottom: 22px;
+    }
+    .setup-section h3 {
+        font-size: 0.92rem;
+        margin-bottom: 10px;
+    }
+
+    /* Mode toggle — full width cards */
+    .mode-toggle {
+        gap: 10px;
+    }
+    .mode-btn {
+        padding: 14px 10px;
+        border-radius: 14px;
+    }
+    .mode-icon {
+        font-size: 1.5rem;
+        margin-bottom: 4px;
+    }
+    .mode-name {
+        font-size: 1rem;
+    }
+    .mode-desc {
+        font-size: 0.7rem;
+    }
+
+    /* Pills — bigger touch targets, better wrapping */
+    .pill-grid {
+        gap: 8px;
+    }
+    .pill {
+        padding: 10px 16px;
+        font-size: 0.84rem;
+        min-height: 42px;
+        border-radius: 40px;
+    }
+
+    /* Start button */
+    #start-session-btn {
+        width: 100%;
+        margin: 24px auto 30px;
+    }
+
+    /* Back button */
+    .back-btn {
+        padding: 10px 18px;
+        font-size: 0.88rem;
+        min-height: 40px;
+    }
+
+    /* Player Screen */
+    .player-container {
+        min-height: calc(100vh - 40px);
+        min-height: calc(100dvh - 40px);
+        padding: 6px 0 16px;
+        gap: 0;
+    }
+    .player-top {
+        margin-bottom: 0;
+    }
+    .timer-display {
+        font-size: 1rem;
+        padding: 6px 14px;
+    }
+
+    /* Word display — scale to fit */
+    .word-display {
+        padding: 10px;
+        min-height: 0;
+        flex: 1;
+    }
+    .word-emoji {
+        font-size: 3.5rem;
+        margin-bottom: 14px;
+    }
+    .word-foreign {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+    .word-english {
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+    }
+    .word-pronunciation {
+        font-size: 0.85rem;
+    }
+
+    /* Phrase mode on mobile — even smaller text */
+    .word-display.phrase-mode .word-foreign {
+        font-size: 1.3rem;
+        line-height: 1.45;
+    }
+    .word-display.phrase-mode .word-english {
+        font-size: 0.95rem;
+    }
+    .word-display.phrase-mode .word-pronunciation {
+        font-size: 0.75rem;
+    }
+    .word-display.phrase-mode .word-emoji {
+        font-size: 2.8rem;
+    }
+
+    /* Controls — bigger for thumbs */
+    .player-controls {
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .control-btn {
+        width: 52px;
+        height: 52px;
+        font-size: 1.2rem;
+    }
+    .play-btn {
+        width: 68px;
+        height: 68px;
+        font-size: 1.5rem;
+    }
+
+    /* Volume sliders */
+    .volume-section {
+        margin-bottom: 18px;
+        padding: 0 4px;
+    }
+    .volume-row {
+        gap: 12px;
+        margin-bottom: 14px;
+        min-height: 44px;
+    }
+    .volume-label {
+        font-size: 0.82rem;
+        min-width: 80px;
+    }
+
+    /* Session info badges */
+    .session-info {
+        gap: 8px;
+    }
+    .info-badge {
+        padding: 5px 12px;
+        font-size: 0.75rem;
+    }
+
+    /* Research screen */
+    .research-intro {
+        font-size: 0.92rem;
+        margin-bottom: 22px;
+        padding: 0 4px;
+    }
+    .research-card {
+        padding: 18px;
+        margin-bottom: 14px;
+        border-radius: 16px;
+    }
+    .research-card .card-icon {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+    }
+    .research-card h3 {
+        font-size: 1rem;
+    }
+    .research-card p {
+        font-size: 0.88rem;
+    }
+}
+
+/* Very small phones (iPhone SE, etc.) */
+@media (max-width: 380px) {
+    #app {
+        padding: 12px;
+    }
+    .app-title {
+        font-size: 2rem;
+    }
+    .app-tagline {
+        font-size: 0.9rem;
+        margin-bottom: 28px;
+    }
+    .moon {
+        font-size: 3.2rem;
+    }
+    .pill {
+        padding: 9px 14px;
+        font-size: 0.78rem;
+    }
+    .mode-toggle {
+        gap: 8px;
+    }
+    .word-emoji {
+        font-size: 3rem;
+    }
+    .word-foreign {
+        font-size: 1.7rem;
+    }
+    .word-display.phrase-mode .word-foreign {
+        font-size: 1.15rem;
+    }
+    .control-btn {
+        width: 48px;
+        height: 48px;
+    }
+    .play-btn {
+        width: 62px;
+        height: 62px;
+    }
+}
+
+/* Landscape phones — keep player compact */
+@media (max-height: 500px) and (orientation: landscape) {
+    .welcome-content {
+        padding-top: 3vh;
+    }
+    .moon {
+        font-size: 2.5rem;
+        margin-bottom: 4px;
+    }
+    .app-title {
+        font-size: 2rem;
+    }
+    .app-tagline {
+        margin-bottom: 16px;
+    }
+    .player-container {
+        min-height: calc(100vh - 20px);
+        min-height: calc(100dvh - 20px);
+        padding: 4px 0 8px;
+    }
+    .word-emoji {
+        font-size: 2.5rem;
+        margin-bottom: 6px;
+    }
+    .word-foreign {
+        font-size: 1.6rem;
+    }
+    .word-english {
+        font-size: 1rem;
+    }
+    .player-controls {
+        margin-bottom: 10px;
+    }
+    .volume-section {
+        margin-bottom: 10px;
+    }
 }
 
 /* Breathing animation for the player background */
